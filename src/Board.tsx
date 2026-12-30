@@ -70,7 +70,7 @@ export function Board() {
           <div className="eyebrow sample">
             <span className="dot" /> Sample project
           </div>
-          <h1>DogWalker OS</h1>
+          <h1>DogWalker <strong>OS</strong></h1>
           <p>
             Follow a booking feature through development. Pick a task to prepare
             a handoff.

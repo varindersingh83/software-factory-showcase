@@ -10,9 +10,16 @@ import {
   Monitor,
   Workflow,
 } from "lucide-react";
-import { stages, duration, elapsedMs, checks } from "./data/build";
+import * as launchlist from "./data/build";
+import { palette } from "./data/palette";
 
-export function Replay() {
+export function Replay({ isPalette }: { isPalette: boolean }) {
+  const { duration } = launchlist;
+  const { stages, elapsedMs, checks } = isPalette ? palette : launchlist;
+  const url = isPalette
+    ? "./palette-lab/index.html"
+    : "./launchlist/index.html";
+  const title = isPalette ? "Palette Lab" : "Launchlist";
   const [selected, setSelected] = useState<number | null>(3);
   const [testing, setTesting] = useState(false);
   return (
@@ -22,8 +29,22 @@ export function Replay() {
           <div className="eyebrow">
             <span className="dot" /> Recorded Codex run
           </div>
-          <h1>Launchlist</h1>
-          <p>An offline release checklist built in seven Codex sessions.</p>
+          <h1 aria-label={title}>
+            {isPalette ? (
+              <>
+                Palette <strong>Lab</strong>
+              </>
+            ) : (
+              <>
+                Launch<strong>list</strong>
+              </>
+            )}
+          </h1>
+          <p>
+            {isPalette
+              ? "Lock a color, shuffle the rest and export a CSS palette."
+              : "An offline release checklist built in seven Codex sessions."}
+          </p>
         </div>
         <div className="metrics">
           <div>
@@ -60,7 +81,7 @@ export function Replay() {
                     aria-controls={"stage-" + i}
                   >
                     <span className="node">
-                      <Check size={13} strokeWidth={3} />
+                      <Check size={13} strokeWidth={2.3} />
                     </span>
                     <span className="stageName">{label}</span>
                     <span className="track" aria-hidden="true">
@@ -102,27 +123,23 @@ export function Replay() {
                 <ListChecks size={17} /> Checks <span>{checks.length}</span>
               </button>
             </div>
-            <a
-              className="open"
-              href="./launchlist/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="open" href={url} target="_blank" rel="noreferrer">
               Open app <ArrowUpRight size={16} />
             </a>
           </div>
           <iframe
             hidden={testing}
-            title="Launchlist interactive preview"
-            src="./launchlist/"
+            title={title + " interactive preview"}
+            src={url}
           />
           {testing && (
             <section className="checks">
               <div className="eyebrow">Independent verification</div>
-              <h2>19 browser checks passed</h2>
+              <h2>{checks.length} browser checks passed</h2>
               <p>
-                Recorded in Chromium after the local build finished. The
-                checklist itself stores manual decisions in your browser.
+                {isPalette
+                  ? "Checked separately in offline Chromium. Copy was tested with a simulated clipboard."
+                  : "Recorded in Chromium after the local build finished. The checklist stores manual decisions in your browser."}
               </p>
               <ul>
                 {checks.map((check) => (

@@ -1,6 +1,12 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, GitBranch, Layers3, PanelsTopLeft } from "lucide-react";
+import {
+  ArrowUpRight,
+  GitBranch,
+  Layers3,
+  ListChecks,
+  Palette,
+} from "lucide-react";
 import { Replay } from "./Replay";
 import { Board } from "./Board";
 import "./style.css";
@@ -11,6 +17,7 @@ const repository =
 function App() {
   const [hash, setHash] = useState(window.location.hash);
   const board = hash === "#board";
+  const palette = hash === "#palette";
   useEffect(() => {
     const change = () => {
       setHash(window.location.hash);
@@ -21,19 +28,28 @@ function App() {
   }, []);
   useEffect(() => {
     document.title =
-      "Software Factory · " + (board ? "Factory board" : "Build replay");
-  }, [board]);
+      "Software Factory · " +
+      (board ? "Factory board" : palette ? "Palette Lab" : "Launchlist");
+  }, [board, palette]);
   return (
     <>
       <header className="top">
         <div className="wrap navbar">
           <a className="brand" href="#replay">
-            <img src="./mark.svg" width="30" height="30" alt="" />
-            Software Factory
+            <img src="./mark.svg" width="34" height="34" alt="" />
+            <span>
+              Software <strong>Factory</strong>
+            </span>
           </a>
           <nav aria-label="Workspace">
-            <a aria-current={!board ? "page" : undefined} href="#replay">
-              <PanelsTopLeft size={16} /> Build replay
+            <a
+              aria-current={!board && !palette ? "page" : undefined}
+              href="#replay"
+            >
+              <ListChecks size={17} /> Launchlist
+            </a>
+            <a aria-current={palette ? "page" : undefined} href="#palette">
+              <Palette size={16} /> Palette Lab
             </a>
             <a aria-current={board ? "page" : undefined} href="#board">
               <Layers3 size={16} /> Factory board
@@ -44,7 +60,13 @@ function App() {
           </a>
         </div>
       </header>
-      <main className="wrap">{board ? <Board /> : <Replay />}</main>
+      <main className="wrap">
+        {board ? (
+          <Board />
+        ) : (
+          <Replay key={palette ? "palette" : "launch"} isPalette={palette} />
+        )}
+      </main>
       <footer className="wrap">
         <a href={repository + "/blob/main/docs/architecture.md"}>
           Architecture <ArrowUpRight size={14} />

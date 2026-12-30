@@ -4,85 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Launchlist · GitHub release checklist</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ed4924'/%3E%3Cpath d='M8 16l5 5 11-11' fill='none' stroke='%23fffaf0' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%235258ad'/%3E%3Cpath d='M8 16l5 5 11-11' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:'DM Sans';src:url('../fonts/dm-sans-latin.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#222623;--muted:#635f53;--paper:#fffaf0;--red:#ed4924;--line:#d7ceba}
-body{margin:0;color:var(--ink);font:16px/1.4 system-ui,sans-serif;background-color:#eee7d7;background-image:linear-gradient(#88784910 1px,transparent 1px),linear-gradient(90deg,#88784910 1px,transparent 1px);background-size:24px 24px}
-main{width:min(660px,94%);margin:clamp(16px,5vh,60px) auto;padding:24px clamp(16px,5vw,42px) 18px;background:var(--paper);border:1px solid #bcb4a2;box-shadow:2px 4px 0 -1px var(--paper),2px 4px #bcb4a2,0 12px 32px #48391414}
+:root{
+  --ink:#18243d;--muted:#53627b;--iris:#5258ad;--mint:#166757;--line:#24336b1a;
+  color:var(--ink);font:360 16px/1.45 'DM Sans',system-ui,sans-serif;
+  background:#edf0ff;
+}
+body{
+  margin:0;min-height:100svh;display:grid;justify-items:center;align-content:center;
+  padding:clamp(16px,3.5vh,42px) 4%;
+  background:
+    radial-gradient(ellipse at 8% 10%,#ffdfcf 0%,transparent 52%),
+    radial-gradient(ellipse at 98% 87%,#bdeee0 0%,transparent 60%),
+    linear-gradient(138deg,#fff4e9,#dad9ff 47%,#dae9ff 72%,#f6fdff);
+}
+main{
+  width:min(100%,650px);min-width:0;padding:32px clamp(20px,5vw,42px) 16px;
+  background:linear-gradient(128deg,#ffffffca,#ffffff85);border:1px solid #fff;border-radius:30px;
+  box-shadow:inset 0 1px 3px #ffffffbf,0 22px 60px #2d376519,0 3px 10px #52689c0b;
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+}
+header{position:relative;padding:2px 0 23px}
+.top{font-size:.69rem;font-weight:580;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:340;font-size:clamp(2.25rem,9.2vw,4.1rem);line-height:1.05;letter-spacing:-.065em;margin:7px 0 0}
+h1 span{font-weight:600}
+h1 .period{color:var(--iris);margin-left:.025em}
+.rocket{width:32%;position:absolute;right:0;top:-12%;height:108%;overflow:visible}
 .flex{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mono{font:700 .75rem/1.5 ui-monospace,'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em}
-.top{border-bottom:2px solid;padding-bottom:10px}
-.top:after{content:"";width:58px;height:13px;background:repeating-linear-gradient(-60deg,var(--red) 0 5px,transparent 5px 9px)}
-header{position:relative;padding:26px 0 22px}
-h1{font:900 clamp(2.25rem,10vw,4.8rem)/1 Arial,sans-serif;letter-spacing:-.075em;margin:0}
-h1 span{color:var(--red)}
-.rocket{width:29%;position:absolute;right:0;top:3%;height:94%}
-.track{display:flex;gap:3px;height:12px;margin:9px 0 24px;background:#e7dfcd}
-.track i{flex:1;background:#e7dfcd}
-.track i.checked{background:var(--red)}
-.track:not(:empty){background:var(--paper)}
+.progress,footer{font-size:.84rem;color:var(--muted);font-weight:430;font-variant-numeric:tabular-nums}
+#progressTitle{color:var(--ink);font-weight:530}
+.track{display:flex;gap:3px;height:6px;margin:9px 0 22px}
+.track i{flex:1;background:#2632751c;border-radius:4px}
+.track i.checked{background:var(--mint)}
 button,input{font:inherit;color:inherit}
 button,input[type=checkbox]{cursor:pointer}
-button{border:0;background:none;font-weight:700;min-height:40px;padding:0 12px}
-:focus-visible{outline:3px solid #126ab3;outline-offset:2px}
-form{border:1.5px solid;display:flex;background:#fffdf7;padding:4px}
-#task{flex:1;min-width:0;background:none;border:0;padding:0 10px}
+button{border:0;background:none;font-weight:540;min-height:38px;padding:0 14px;border-radius:10px}
+:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
+form{border:1px solid #ffffffea;display:flex;background:#ffffffbf;padding:4px;border-radius:16px;box-shadow:0 2px 10px #3347720a}
+#task{flex:1;min-width:0;background:none;border:0;padding:0 12px;border-radius:10px}
 #task::placeholder{color:var(--muted)}
-form button{background:var(--red);color:#191b17;padding:0 18px;font-weight:800}
-form button:hover{background:#ff6941}
-nav{display:flex;gap:4px;margin-top:16px;border-bottom:2px solid}
+form button{background:var(--iris);color:white;padding:0 18px;font-size:.94rem;border-radius:12px}
+form button:hover{background:#41479b}
+nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line)}
 nav button{font-size:.9rem;color:var(--muted);position:relative}
-nav button:hover,.remove:hover,#undo:hover{color:#b33211}
-[aria-pressed=true]{color:var(--ink)}
-[aria-pressed=true]:after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:4px;background:var(--red)}
+nav button:hover,#undo:hover{color:var(--iris)}
+[aria-pressed=true]{color:var(--iris);font-weight:620}
+[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:5px;right:5px;height:2px;background:var(--iris);border-radius:4px}
 ul{padding:0;margin:0;list-style:none}
 li{display:flex;align-items:center;border-bottom:1px solid var(--line);gap:6px}
-label{display:flex;align-items:center;gap:14px;flex:1;min-width:0;min-height:58px;padding:10px 0;cursor:pointer;font-weight:550;overflow-wrap:anywhere}
-input[type=checkbox]{appearance:none;flex:none;width:22px;height:22px;border:2px solid;border-radius:4px;margin:0 0 0 2px;display:grid;place-items:center}
-input:checked{background:var(--ink)}
-input:checked:after{content:"";width:5px;height:11px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+label{display:flex;align-items:center;gap:14px;flex:1;min-width:0;min-height:57px;padding:8px 0;cursor:pointer;font-weight:395;letter-spacing:-.012em;overflow-wrap:anywhere}
+input[type=checkbox]{appearance:none;flex:none;width:20px;height:20px;border:1px solid #79859e;background:#ffffff8c;border-radius:7px;margin:0 0 0 2px;display:grid;place-items:center}
+label:hover input{border-color:var(--mint)}
+input[type=checkbox]:checked{background:var(--mint);border-color:var(--mint)}
+input:checked:after{content:"";width:4px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 input:checked+span{color:var(--muted);text-decoration:line-through}
-.remove{width:40px;color:var(--muted);display:grid;place-items:center}
+.remove{width:38px;padding:0;color:var(--muted);display:grid;place-items:center}
+.remove:hover{color:#963e36;background:#ffe5e1}
 #empty{padding:30px 0;text-align:center;color:var(--muted)}
-footer{min-height:44px;margin-top:6px;color:var(--muted);font-size:.86rem}
+footer{min-height:42px;margin-top:5px}
 #undo{text-decoration:underline;color:var(--ink)}
-#warning{color:#9f3118}
+#warning{color:#963e36}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:480px){main{padding-top:16px;padding-bottom:8px}.mono{font-size:.68rem}.top:after{width:35px}label{gap:10px;font-size:.94rem}form button{padding:0 10px}header{padding:20px 0}}
-@media(forced-colors:active){input[type=checkbox]{appearance:auto}}
-@media(max-height:710px) and (min-width:481px){
-  main{margin:18px auto;padding:14px clamp(18px,5vw,35px) 8px}
-  header{padding:16px 0}
-  h1{font-size:clamp(42px,9vw,60px)}
-  .track{margin-bottom:14px}
-  nav{margin-top:10px}
-  label{min-height:49px;font-size:15px}
-  footer{min-height:37px}
+@media(max-height:760px){
+  body{padding-block:16px}
+  main{padding-block:20px 9px;border-radius:24px}
+  header{padding-bottom:15px}
+  h1{font-size:clamp(2.25rem,8.6vw,3.5rem);margin-top:3px}
+  .track{margin:7px 0 15px}
+  nav{margin-top:9px}
+  label{min-height:48px;font-size:.95rem}
+  footer{min-height:34px;margin-top:4px}
 }
+@media(max-width:480px){
+  body{padding-inline:3%}
+  main{padding:22px 16px 10px;border-radius:23px}
+  .top{font-size:.61rem;letter-spacing:.09em}
+  h1{font-size:clamp(2rem,10.5vw,3rem)}
+  label{gap:10px;font-size:.93rem}
+  form button{padding:0 12px}
+  .rocket{top:-6%}
+  .remove{width:34px}
+}
+@media(max-width:480px) and (max-height:625px){
+  body{padding-block:9px}
+  main{padding-block:14px 5px}
+  label{padding-block:5px;font-size:.9rem}
+  header{padding-bottom:12px}
+  nav{margin-top:6px}
+}
+@media(prefers-reduced-transparency:reduce){main,form{background:#fcfcff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){input[type=checkbox]{appearance:auto}[aria-pressed=true]{text-decoration:underline}}
 </style>
 </head>
 <body>
 <main>
-<div class="top flex mono">GitHub / Release preflight</div>
 <header>
-<h1>Launchlist<span>.</span></h1>
-<svg class="rocket" viewBox="0 0 170 120" aria-hidden="true" fill="none" stroke="#222623" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-<path d="M3 89C51 56 64 115 32 110C10 106 42 78 79 80" stroke-dasharray="4 5"/>
-<path d="M49 23v14m-7-7h14m87 47v16m-8-8h16M89 9v8m-4-4h8" stroke="#ed4924"/>
-<circle cx="28" cy="59" r="2" fill="#222623"/><circle cx="114" cy="103" r="1.5"/>
-<g transform="translate(106 53) rotate(47)">
-<path fill="#ed4924" d="M-9 32Q-14 43 0 63Q14 43 9 32Z"/>
+<div class="top">GitHub / Release preflight</div>
+<h1>Launch<span>list</span><span class="period">.</span></h1>
+<svg class="rocket" viewBox="0 0 170 120" aria-hidden="true" fill="none" stroke="#555b9e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <linearGradient id="hull" x2="1" y2=".4"><stop stop-color="#d9dcff"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="#bcc1f9"/></linearGradient>
+  <linearGradient id="fin" x2="0" y2="1"><stop stop-color="#bac1ff"/><stop offset="1" stop-color="#9895ed"/></linearGradient>
+  <linearGradient id="flame" x2="0" y2="1"><stop stop-color="#ffb892"/><stop offset="1" stop-color="#ffdfac"/></linearGradient>
+</defs>
+<circle cx="102" cy="56" r="47" fill="#cac7ff" opacity=".36" stroke="none"/>
+<path d="M3 86C50 52 61 117 30 109C9 103 37 73 72 87" stroke-dasharray="3 5" opacity=".8"/>
+<path d="m41 17 2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM147 70l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#ffe3c7" stroke-width="1.2"/>
+<circle cx="26" cy="58" r="3" fill="#abeedf"/><circle cx="114" cy="101" r="2" fill="#a5a6eb"/>
+<g transform="translate(106 53) rotate(43)">
+<path fill="url(#flame)" stroke="#c67961" d="M-9 32Q-14 43 0 63Q14 43 9 32Z"/>
 <path stroke="#fffaf0" stroke-width="4" d="M0 39v9"/>
-<path fill="#222623" d="M-10 23h20l3 10h-26Z"/>
-<path fill="#ed4924" d="M-13-3Q-34 6-29 38L-9 22H9L29 38Q34 6 13-3Z"/>
-<path fill="#fffaf0" d="M0-57Q-27-28-13 25H13Q27-28 0-57Z"/>
-<path fill="#ed4924" d="M0-57Q-10-46-13-32H13Q10-46 0-57Z"/>
-<circle cy="-11" r="10" fill="#222623"/><path stroke="white" d="M-6-11q0-5 5-6"/>
+<path fill="#8587d7" d="M-10 23h20l3 10h-26Z"/>
+<path fill="url(#fin)" d="M-13-3Q-34 6-29 38L-9 22H9L29 38Q34 6 13-3Z"/>
+<path fill="url(#hull)" d="M0-57Q-27-28-13 25H13Q27-28 0-57Z"/>
+<path fill="url(#fin)" d="M0-57Q-10-46-13-32H13Q10-46 0-57Z"/>
+<circle cy="-11" r="10" fill="#a5e5df"/><path stroke="white" stroke-width="2.7" d="M-6-11q0-5 5-6"/>
 <path d="M-14 17h28M11 9l1-6"/>
 </g></svg>
 </header>
-<div class="flex mono"><span id="progressTitle">Manual checks</span><span id="count"></span></div>
+<div class="flex progress"><span id="progressTitle">Manual checks</span><span id="count"></span></div>
 <div id="bar" class="track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0"></div>
 <form>
 <input id="task" aria-label="New release task" placeholder="Add a release task…" autocomplete="off" required>

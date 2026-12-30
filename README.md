@@ -1,45 +1,49 @@
 # Software Factory
 
-Software Factory breaks an app idea into eight stages, from the first brief through code review, QA and delivery. Two local Codex builds show what came out of the process and how to check the result.
+Explore two apps built by a local Codex workflow. Follow each brief through eight stages, try the result and see what the browser checks caught.
 
-## Watch the factory build Palette Lab
+**[Open the factory](https://software-factory-showcase.vercel.app/)** · [Download the offline showcase](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.3.0/Software-Factory.html) · [Read the architecture](docs/architecture.md)
+
+## Palette Lab
 
 > Build a color palette generator with locking, shuffle and CSS export.
 
-[![Software Factory takes a brief through eight stages, then opens Palette Lab. The middle swatch stays locked through two shuffles before the app exports CSS.](docs/palette-lab.gif)](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.2.0/Palette-Lab-demo.mp4)
+[![Software Factory replays the eight stages of a Palette Lab build. The middle swatch stays locked through two shuffles before the app exports CSS.](docs/palette-lab.gif)](https://software-factory-showcase.vercel.app/#palette)
 
-**[Download Palette Lab](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.2.0/Palette-Lab.html)** · [Download the time-lapse (MP4)](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.2.0/Palette-Lab-demo.mp4) · [View the HTML](public/palette-lab/index.html)
+**[Try Palette Lab](https://software-factory-showcase.vercel.app/palette-lab/)** · [Inspect the run](https://software-factory-showcase.vercel.app/#palette) · [Download the app](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.3.0/Palette-Lab.html) · [Download the replay (MP4)](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.3.0/Palette-Lab-replay.mp4)
 
-Open the downloaded HTML file in a browser. Lock the middle swatch, shuffle twice, then choose **Export CSS**. The third value should still match the color you locked.
+Lock the middle swatch, shuffle twice, then choose **Export CSS**. The third value should still match the color you locked.
 
-The build took **3 minutes 22 seconds**. The GIF condenses the waits between stages. The [full recording (3:38, MP4)](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.2.0/Palette-Lab-full.mp4) shows the local run and the app in use. The recording uses a compact view of the runner, which received palette-specific [design and test criteria](docs/architecture.md#palette-lab) alongside the brief.
+The original run took **3 minutes 22 seconds**. The GIF replays its [recorded timings](src/data/palette.ts) at higher speed and shows the refreshed app in use. The [original live recording](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.2.0/Palette-Lab-full.mp4) preserves the earlier design. The runner also received [design and test criteria](docs/architecture.md#palette-lab) alongside the brief.
 
-## What happens after an agent says “done”?
+## Launchlist
 
-**[Replay Launchlist](https://software-factory-showcase.vercel.app/)** · [Try Launchlist](https://software-factory-showcase.vercel.app/launchlist/) · [Generate a handoff](https://software-factory-showcase.vercel.app/#board) · [Architecture](docs/architecture.md) · [Download offline demo](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.1.0/Software-Factory.html)
+[![A recorded Codex build alongside the interactive Launchlist release checklist](docs/replay.png)](https://software-factory-showcase.vercel.app/)
 
-![An eight-stage recorded Codex build next to its working release checklist](docs/replay.png)
+**[Try Launchlist](https://software-factory-showcase.vercel.app/launchlist/)** · [Inspect the run](https://software-factory-showcase.vercel.app/) · [Download the app](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.3.0/Launchlist.html)
 
-In a separate local run, seven Codex sessions turned a release checklist brief into **Launchlist**, a single HTML file that works offline. The eight stages, including intake, took **3 minutes 45 seconds**. That is one observed run, excluding the independent browser checks.
+### What happens after an agent says “done”?
+
+Seven Codex sessions turned a release checklist brief into **Launchlist**. Including intake, the eight stages took **3 minutes 45 seconds**. Expand *Quality checks* and *Retrospective*, then select *Checks* for the 19 behaviors tested separately in Chromium.
 
 The runner marked the build ready even though its QA report still listed browser testing as pending. The report existed and the process had exited successfully. Neither proved that the app worked in a browser.
 
 That gap shaped the [deployment workflow](.github/workflows/pages.yml). The demo runs on a static build that passed TypeScript, Vitest and Playwright locally. The GitHub Pages workflow repeats the checks before publishing a build from main.
 
-## A two-minute tour of the interactive replay
+## Factory board
 
-1. **[Inspect the build](https://software-factory-showcase.vercel.app/).** Expand *Quality checks* and *Retrospective*. The timing bars show each stage’s share of elapsed time. Select *Checks* for the 19 behaviors reviewed separately in Chromium.
-2. **[Try the output](https://software-factory-showcase.vercel.app/launchlist/).** Check a task, switch to *Done*, delete it, then undo. The task returns to its original position. Delete every task and reload to see why an empty list must be different from a first visit.
-3. **[Replay a blocked release](https://software-factory-showcase.vercel.app/#board).** In the DogWalker OS sample, checkout recalculates the quoted price. Generate a QA handoff at event 10. Inspect the ticket, product brief and runbook. Jump to event 12 for the resolution and 13 for the merge.
+In the DogWalker OS sample, checkout recalculates the quoted price. Generate a QA handoff at event 10. Inspect the ticket, product brief and runbook. Jump to event 12 for the resolution and 13 for the merge.
 
-![The example project at event ten with a blocked checkout task and handoff controls](docs/board.png)
+[![The example project at event ten with a blocked checkout task and handoff controls](docs/board.png)](https://software-factory-showcase.vercel.app/#board)
+
+**[Open the board](https://software-factory-showcase.vercel.app/#board)** · [See how handoffs work](docs/architecture.md#handoffs-and-deployment)
 
 ## What runs here
 
 | Component | Behavior |
 | --- | --- |
 | Palette Lab | Standalone color palette generator with locking and CSS export |
-| Build replay | Curated stage notes and measured durations from the local Launchlist build |
+| Build replay | Curated stage notes and measured durations from both local builds |
 | Launchlist | A working, self-contained app with browser storage, filters and undo |
 | Factory board | A deterministic sample timeline with a blocked checkout and a resolution |
 | Agent handoff | Generates downloadable Markdown in the browser for a selected task, agent and mode |
@@ -48,7 +52,7 @@ The public site is static. It makes no model calls, starts no agents and needs n
 
 ## Run offline
 
-[Download Software-Factory.html](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.1.0/Software-Factory.html) and open it in Chrome or Edge. The build replay, task board and Launchlist are bundled in one file. Only the external GitHub links need a network connection.
+[Download Software-Factory.html](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.3.0/Software-Factory.html) and open it in Chrome or Edge. Both build replays, the task board and the two apps are bundled in one file. Only external GitHub links need a connection. To create all three downloads locally after installation, run `npm run build:offline`. The [packaging script](scripts/offline.mjs) writes them to `offline/` with DM Sans and its [font license](public/fonts/OFL.txt).
 
 ## Run locally
 

@@ -2,7 +2,7 @@
 
 [Live demo](https://software-factory-showcase.vercel.app/) · [Project overview](../README.md)
 
-Two local Codex runs produced Palette Lab and Launchlist. The interactive site replays Launchlist and uses a separate booking scenario to illustrate scheduling, failures and handoffs. The diagram follows the checklist build and the example board.
+Two local Codex runs produced Palette Lab and Launchlist. The interactive site replays both builds and uses a separate booking scenario to illustrate scheduling, failures and handoffs. The diagram follows the checklist build and the example board.
 
 ```mermaid
 flowchart TB
@@ -27,7 +27,7 @@ flowchart TB
 
 ## Palette Lab
 
-The [recording](palette-lab.gif) uses a compact view of the local runner. Submitting the brief starts a run. The view reads stage status and elapsed time from the run, previews the generated HTML after the build stage, then opens the file when the runner finishes. Playwright recorded the interactions. The edits shorten the waits between stages.
+The [original recording](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.2.0/Palette-Lab-full.mp4) shows the local runner accepting the brief, advancing through the stages and opening the generated HTML. The [updated GIF](palette-lab.gif) uses the same measured stage times for a compressed replay. Playwright recorded the refreshed interface and the interactions with the working app. The [public run data](../src/data/palette.ts) contains timings, edited notes and a list of checks.
 
 The prototype originally checked for to-do list features. For this run, the stage instructions specified five coordinated swatches, a visible lock state and an offline HTML file. Shuffling should change every unlocked color and preserve every locked one. Export should produce five CSS custom properties in the same order as the swatches.
 
@@ -39,7 +39,7 @@ A separate offline Chromium check exercised all 32 combinations of locks with se
 
 The local prototype wrote the brief, then started one Codex process for each subsequent stage. A stage read the preceding reports and wrote its own result. The build stage also had to produce an HTML entry point. A sandboxed test harness scoped the working directory to a single run and supplied the stage instructions directly.
 
-The public [run data](../src/data/build.ts) retains the timings and summaries. The reports, machine paths, worker logs and process launcher stay outside the site. Launchlist is the reviewed output with a tab icon, compact preview styling and a namespaced storage key. It is a manual checklist and performs no repository scans.
+The public [run data](../src/data/build.ts) retains the timings and summaries. The reports, machine paths, worker logs and process launcher stay outside the site. Launchlist is the reviewed output with updated typography, a compact preview and a namespaced storage key. The [offline packager](../scripts/offline.mjs) embeds the locally hosted font and its license into each downloadable app. It is a manual checklist and performs no repository scans.
 
 **A delivery failure worth testing.** The original QA stage simulated controls and storage. Its report explicitly left browser testing pending, yet a nonempty file and a successful process satisfied the runner. The subsequent Chromium checks tested the app itself. For example, deleting the last task saves an empty array. Reseeding the list on every empty array would lose the user's decision after a reload. The [reload test](../tests/launchlist.spec.ts) catches that regression.
 
