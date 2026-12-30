@@ -1,0 +1,386 @@
+import { parseFactoryFixture } from "../domain/packetSchema";
+import { parseMotionTimeline } from "../domain/motionSchema";
+
+const sourceIdea =
+  "Build an Uber for dog walkers where customers book walks, walkers accept jobs, payments settle automatically, and everyone gets timely notifications.";
+
+const commonPacketFields = {
+  sourceIdea,
+  avoidFiles: ["src/legacy/", "infra/production/"],
+  testPlan: ["Validate packet behavior through the factory timeline reducer."],
+  integrationTestPlan: [
+    "Confirm downstream packets preserve parent/child traceability.",
+  ],
+  mergeConditions: [
+    "Packet has a clear owner, test plan, and dependency path.",
+  ],
+} as const;
+
+export const dogWalkerMotionFixture = parseFactoryFixture({
+  project: {
+    id: "dogwalker-factory",
+    name: "DogWalker OS",
+    status: "healthy",
+  },
+  selectedPacketId: "ticket-scheduling-calendar",
+  packets: [
+    {
+      ...commonPacketFields,
+      id: "idea-dogwalker",
+      title: "Uber for Dog Walkers",
+      stage: "idea",
+      prdFragment:
+        "Customers need a simple way to request dog walks and track accepted jobs.",
+      agentRole: "product-analyst",
+      expectedFiles: ["docs/prd/dogwalker.md"],
+      acceptanceCriteria: [
+        "Raw marketplace idea is captured as one large work cell.",
+      ],
+      conflictRisk: "low",
+      dependencies: [],
+      status: "created",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "plan-authentication",
+      title: "Authentication",
+      stage: "planning",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "Customers and walkers need separate authenticated access paths.",
+      agentRole: "architect",
+      expectedFiles: ["src/auth/"],
+      acceptanceCriteria: [
+        "Auth scope is split into login, onboarding, and sessions.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["idea-dogwalker"],
+      status: "planned",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "plan-scheduling",
+      title: "Scheduling",
+      stage: "planning",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "Customers choose a time window and available walkers accept matching jobs.",
+      agentRole: "architect",
+      expectedFiles: ["src/scheduling/"],
+      acceptanceCriteria: [
+        "Scheduling can split into calendar and matching tickets.",
+      ],
+      conflictRisk: "high",
+      dependencies: ["idea-dogwalker"],
+      status: "planned",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "plan-payments",
+      title: "Payments",
+      stage: "planning",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "Customers pay for walks and walkers receive settlement after completion.",
+      agentRole: "backend-engineer",
+      expectedFiles: ["src/payments/"],
+      acceptanceCriteria: ["Payment work is isolated from scheduling state."],
+      conflictRisk: "high",
+      dependencies: ["idea-dogwalker"],
+      status: "planned",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "plan-notifications",
+      title: "Notifications",
+      stage: "planning",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "Customers and walkers receive status updates for requested, accepted, and completed walks.",
+      agentRole: "backend-engineer",
+      expectedFiles: ["src/notifications/"],
+      acceptanceCriteria: [
+        "Notification states map to booking lifecycle events.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["idea-dogwalker"],
+      status: "planned",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "plan-walker-onboarding",
+      title: "Walker Onboarding",
+      stage: "planning",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "Walkers submit profile, availability, and verification details before accepting walks.",
+      agentRole: "product-analyst",
+      expectedFiles: ["src/walkers/"],
+      acceptanceCriteria: [
+        "Walker onboarding becomes profile and verification tickets.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["idea-dogwalker"],
+      status: "planned",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "plan-customer-booking",
+      title: "Customer Booking Flow",
+      stage: "planning",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "Customers request walks, review price, and see real-time booking status.",
+      agentRole: "frontend-engineer",
+      expectedFiles: ["src/booking/"],
+      acceptanceCriteria: [
+        "Customer booking splits into form, price, and status tickets.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["idea-dogwalker"],
+      status: "planned",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "ticket-scheduling-calendar",
+      title: "Availability Calendar",
+      stage: "tickets",
+      parentPacketId: "plan-scheduling",
+      prdFragment:
+        "Customers select a preferred time and walkers expose availability windows.",
+      agentRole: "frontend-engineer",
+      branchName: "feature/dogwalker-availability-calendar",
+      expectedFiles: ["src/scheduling/AvailabilityCalendar.tsx"],
+      acceptanceCriteria: [
+        "Calendar supports selecting a valid dog-walk time window.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["plan-scheduling"],
+      status: "ticketed",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "ticket-payments-checkout",
+      title: "Walk Checkout",
+      stage: "tickets",
+      parentPacketId: "plan-payments",
+      prdFragment:
+        "Customers review walk cost and authorize payment before the walk is confirmed.",
+      agentRole: "backend-engineer",
+      branchName: "feature/dogwalker-checkout",
+      expectedFiles: ["src/payments/checkout.ts"],
+      acceptanceCriteria: [
+        "Checkout creates a pending payment for a requested walk.",
+      ],
+      conflictRisk: "high",
+      dependencies: ["plan-payments"],
+      status: "ticketed",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "ticket-notifications-status",
+      title: "Booking Status Notifications",
+      stage: "tickets",
+      parentPacketId: "plan-notifications",
+      prdFragment:
+        "Customers receive notifications when walkers accept, start, and complete a walk.",
+      agentRole: "backend-engineer",
+      branchName: "feature/dogwalker-status-notifications",
+      expectedFiles: ["src/notifications/walkStatus.ts"],
+      acceptanceCriteria: [
+        "Notifications emit for accepted, started, and completed states.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["plan-notifications"],
+      status: "ticketed",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "ticket-walker-profile",
+      title: "Walker Profile Setup",
+      stage: "tickets",
+      parentPacketId: "plan-walker-onboarding",
+      prdFragment:
+        "Walkers create a profile with service area, bio, rates, and availability.",
+      agentRole: "frontend-engineer",
+      branchName: "feature/walker-profile-setup",
+      expectedFiles: ["src/walkers/ProfileSetup.tsx"],
+      acceptanceCriteria: [
+        "Walker can save profile details required for accepting jobs.",
+      ],
+      conflictRisk: "medium",
+      dependencies: ["plan-walker-onboarding"],
+      status: "ticketed",
+      activityLog: [],
+    },
+    {
+      ...commonPacketFields,
+      id: "merged-booking-mvp",
+      title: "Dog Walker Booking MVP",
+      stage: "merged",
+      parentPacketId: "idea-dogwalker",
+      prdFragment:
+        "The first deployable slice lets a customer request and pay for a dog walk.",
+      agentRole: "reviewer",
+      branchName: "feature/dogwalker-booking-mvp",
+      expectedFiles: ["src/booking/", "src/scheduling/", "src/payments/"],
+      acceptanceCriteria: [
+        "Merged feature includes scheduling, checkout, and status path.",
+      ],
+      conflictRisk: "low",
+      dependencies: [
+        "ticket-scheduling-calendar",
+        "ticket-payments-checkout",
+        "ticket-notifications-status",
+      ],
+      status: "merged",
+      activityLog: [],
+    },
+  ],
+  activity: [
+    {
+      id: "dogwalker-feed-created",
+      packetId: "idea-dogwalker",
+      timestamp: "2026-06-04T15:00:00.000Z",
+      message: "Dog walker idea entered the factory",
+      type: "created",
+    },
+  ],
+});
+
+export const dogWalkerMotionTimeline = parseMotionTimeline([
+  {
+    id: "evt-idea-created",
+    type: "packet.created",
+    packetId: "idea-dogwalker",
+    reason: "Founder entered a new marketplace idea.",
+    timestamp: "2026-06-04T15:00:00.000Z",
+  },
+  {
+    id: "evt-idea-split",
+    type: "packet.split",
+    packetId: "idea-dogwalker",
+    childPacketIds: [
+      "plan-authentication",
+      "plan-scheduling",
+      "plan-payments",
+      "plan-notifications",
+      "plan-walker-onboarding",
+      "plan-customer-booking",
+    ],
+    reason:
+      "Factory split the marketplace idea into independent planning cells.",
+    timestamp: "2026-06-04T15:02:00.000Z",
+  },
+  {
+    id: "evt-planning-reflow",
+    type: "packet.reflowed",
+    packetId: "plan-scheduling",
+    toStage: "planning",
+    reason: "Planning cells shifted to make room for new work.",
+    timestamp: "2026-06-04T15:02:10.000Z",
+  },
+  {
+    id: "evt-calendar-created",
+    type: "packet.created",
+    packetId: "ticket-scheduling-calendar",
+    parentPacketId: "plan-scheduling",
+    agentRole: "frontend-engineer",
+    reason: "Scheduling cell produced a branch-ready calendar ticket.",
+    timestamp: "2026-06-04T15:04:00.000Z",
+  },
+  {
+    id: "evt-checkout-created",
+    type: "packet.created",
+    packetId: "ticket-payments-checkout",
+    parentPacketId: "plan-payments",
+    agentRole: "backend-engineer",
+    reason: "Payments cell produced a checkout ticket.",
+    timestamp: "2026-06-04T15:04:30.000Z",
+  },
+  {
+    id: "evt-notifications-created",
+    type: "packet.created",
+    packetId: "ticket-notifications-status",
+    parentPacketId: "plan-notifications",
+    agentRole: "backend-engineer",
+    reason: "Notifications cell produced a status notification ticket.",
+    timestamp: "2026-06-04T15:05:00.000Z",
+  },
+  {
+    id: "evt-walker-profile-created",
+    type: "packet.created",
+    packetId: "ticket-walker-profile",
+    parentPacketId: "plan-walker-onboarding",
+    agentRole: "frontend-engineer",
+    reason: "Walker onboarding cell produced a profile setup ticket.",
+    timestamp: "2026-06-04T15:05:30.000Z",
+  },
+  {
+    id: "evt-calendar-moved",
+    type: "packet.moved",
+    packetId: "ticket-scheduling-calendar",
+    fromStage: "tickets",
+    toStage: "testing",
+    reason: "Calendar implementation finished and moved to testing.",
+    timestamp: "2026-06-04T15:08:00.000Z",
+  },
+  {
+    id: "evt-checkout-failed",
+    type: "packet.failed",
+    packetId: "ticket-payments-checkout",
+    fromStage: "tickets",
+    toStage: "testing",
+    reason: "Checkout failed price recalculation regression in testing.",
+    timestamp: "2026-06-04T15:10:00.000Z",
+  },
+  {
+    id: "evt-checkout-blocked",
+    type: "packet.blocked",
+    packetId: "ticket-payments-checkout",
+    reason:
+      "Checkout is blocked. Recalculating a booking changes the quoted total.",
+    timestamp: "2026-06-04T15:11:00.000Z",
+  },
+  {
+    id: "evt-status-completed",
+    type: "packet.completed",
+    packetId: "ticket-notifications-status",
+    reason:
+      "Notification implementation completed and is ready for integration.",
+    timestamp: "2026-06-04T15:12:00.000Z",
+  },
+  {
+    id: "evt-checkout-unblocked",
+    type: "packet.unblocked",
+    packetId: "ticket-payments-checkout",
+    fromStage: "testing",
+    toStage: "testing",
+    reason:
+      "Checkout now uses the quoted price. Repeated calculations returned the same total.",
+    timestamp: "2026-06-04T15:16:00.000Z",
+  },
+  {
+    id: "evt-booking-merged",
+    type: "packet.merged",
+    packetId: "merged-booking-mvp",
+    childPacketIds: [
+      "ticket-scheduling-calendar",
+      "ticket-notifications-status",
+      "ticket-payments-checkout",
+    ],
+    reason:
+      "Calendar, checkout and notifications joined the first booking release.",
+    timestamp: "2026-06-04T15:20:00.000Z",
+  },
+]);
