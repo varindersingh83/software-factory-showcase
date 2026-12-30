@@ -2,7 +2,7 @@
 
 An interactive demo of how a coding agent moves from a brief to working software, what evidence it leaves behind, and where a human needs to intervene.
 
-**[Explore the build](https://varindersingh83.github.io/software-factory-showcase/)** · [Try Launchlist](https://varindersingh83.github.io/software-factory-showcase/launchlist/) · [Generate a handoff](https://varindersingh83.github.io/software-factory-showcase/#board) · [Architecture](docs/architecture.md)
+**[Explore the build](https://software-factory-showcase.vercel.app/)** · [Try Launchlist](https://software-factory-showcase.vercel.app/launchlist/) · [Generate a handoff](https://software-factory-showcase.vercel.app/#board) · [Architecture](docs/architecture.md) · [Download offline demo](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.1.0/Software-Factory.html)
 
 ![An eight-stage recorded Codex build next to its working release checklist](docs/replay.png)
 
@@ -12,13 +12,13 @@ In one local run, seven Codex sessions turned a release checklist brief into **L
 
 The runner marked the build ready even though its QA report still listed browser testing as pending. The report existed and the process had exited successfully. Neither proved that the app worked in a browser.
 
-That gap shaped the [deployment workflow](.github/workflows/pages.yml). Every published build of this demo must first compile, pass the domain tests and pass Playwright against the production bundle.
+That gap shaped the [deployment workflow](.github/workflows/pages.yml). The demo runs on a static build that passed TypeScript, Vitest and Playwright locally. The GitHub Pages workflow repeats the checks before publishing a build from main.
 
 ## A two-minute tour
 
-1. **[Inspect the build](https://varindersingh83.github.io/software-factory-showcase/).** Expand *Quality checks* and *Retrospective*. The timing bars show each stage’s share of elapsed time. Select *Checks* for the 19 behaviors reviewed separately in Chromium.
-2. **[Try the output](https://varindersingh83.github.io/software-factory-showcase/launchlist/).** Check a task, switch to *Done*, delete it, then undo. The task returns to its original position. Delete every task and reload to see why an empty list must be different from a first visit.
-3. **[Replay a blocked release](https://varindersingh83.github.io/software-factory-showcase/#board).** In the DogWalker OS sample, checkout recalculates the quoted price. Generate a QA handoff at event 10. Inspect the ticket, product brief and runbook. Jump to event 12 for the resolution and 13 for the merge.
+1. **[Inspect the build](https://software-factory-showcase.vercel.app/).** Expand *Quality checks* and *Retrospective*. The timing bars show each stage’s share of elapsed time. Select *Checks* for the 19 behaviors reviewed separately in Chromium.
+2. **[Try the output](https://software-factory-showcase.vercel.app/launchlist/).** Check a task, switch to *Done*, delete it, then undo. The task returns to its original position. Delete every task and reload to see why an empty list must be different from a first visit.
+3. **[Replay a blocked release](https://software-factory-showcase.vercel.app/#board).** In the DogWalker OS sample, checkout recalculates the quoted price. Generate a QA handoff at event 10. Inspect the ticket, product brief and runbook. Jump to event 12 for the resolution and 13 for the merge.
 
 ![The example project at event ten with a blocked checkout task and handoff controls](docs/board.png)
 
@@ -32,6 +32,10 @@ That gap shaped the [deployment workflow](.github/workflows/pages.yml). Every pu
 | Agent handoff | Generates downloadable Markdown in the browser for a selected task, agent and mode |
 
 The public site is static. It makes no model calls, starts no agents and needs no account or API key. The command runner used for the recorded build is outside this repository. Selecting a provider changes the handoff instructions.
+
+## Run offline
+
+[Download Software-Factory.html](https://github.com/varindersingh83/software-factory-showcase/releases/download/v0.1.0/Software-Factory.html) and open it in Chrome or Edge. The build replay, task board and Launchlist are bundled in one file. Only the external GitHub links need a network connection.
 
 ## Run locally
 

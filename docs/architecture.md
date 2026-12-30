@@ -1,6 +1,6 @@
 # How Software Factory works
 
-[Live demo](https://varindersingh83.github.io/software-factory-showcase/) · [Project overview](../README.md)
+[Live demo](https://software-factory-showcase.vercel.app/) · [Project overview](../README.md)
 
 There are two sources of evidence in this project. The first is an app produced by a local Codex workflow. The second is a deliberately constructed booking scenario that lets visitors explore scheduling, failures and handoffs without calling a model.
 
@@ -52,4 +52,4 @@ The [regression test](../src/domain/factoryTimeline.test.ts) removes the resolut
 
 The [handoff generator](../src/domain/factoryHandoff.ts) receives a typed request and the selected task. The ticket describes scope and checks, the brief preserves parent and dependency context, and the runbook describes how to execute the work. Changing the task, timeline position or agent settings clears stale output. The documents remain in the browser until the visitor copies or downloads them.
 
-The [GitHub Actions workflow](../.github/workflows/pages.yml) separates verification from deployment. The verification job installs pinned dependencies, runs Vitest, builds the application and runs Playwright. Only a successful build from the main branch can publish the resulting static files to GitHub Pages.
+The linked Vercel demo is a snapshot of the locally verified static build. The [GitHub Actions workflow](../.github/workflows/pages.yml) separates verification from deployment. The verification job installs pinned dependencies, runs Vitest, builds the application and runs Playwright. Only a successful build from the main branch can publish the resulting static files to GitHub Pages.
