@@ -2,7 +2,7 @@
 
 [Live demo](https://software-factory-showcase.vercel.app/) · [Project overview](../README.md)
 
-There are two sources of evidence in this project. The first is an app produced by a local Codex workflow. The second is a deliberately constructed booking scenario that lets visitors explore scheduling, failures and handoffs without calling a model.
+Two local Codex runs produced Palette Lab and Launchlist. The interactive site replays Launchlist and uses a separate booking scenario to illustrate scheduling, failures and handoffs. The diagram follows the checklist build and the example board.
 
 ```mermaid
 flowchart TB
@@ -25,7 +25,17 @@ flowchart TB
     Docs --> Download["Copy or download Markdown"]
 ```
 
-## The recorded build
+## Palette Lab
+
+The [recording](palette-lab.gif) uses a compact view of the local runner. Submitting the brief starts a run. The view reads stage status and elapsed time from the run, previews the generated HTML after the build stage, then opens the file when the runner finishes. Playwright recorded the interactions. The edits shorten the waits between stages.
+
+The prototype originally checked for to-do list features. For this run, the stage instructions specified five coordinated swatches, a visible lock state and an offline HTML file. Shuffling should change every unlocked color and preserve every locked one. Export should produce five CSS custom properties in the same order as the swatches.
+
+The [app](../public/palette-lab/index.html) cycles through six curated palettes. Each position has six distinct colors. A given unlocked swatch can therefore rule out only one palette because it would repeat that color. With five swatches, at least one of the six palettes always works. Locking all five makes Shuffle a no-op.
+
+A separate offline Chromium check exercised all 32 combinations of locks with seven shuffles each. It also compared the five exported CSS values with the rendered swatches at widths of 320, 390, 768, 1120 and 1440 pixels. The clipboard check used a stand-in to test both successful copying and the manual selection fallback.
+
+## Launchlist
 
 The local prototype wrote the brief, then started one Codex process for each subsequent stage. A stage read the preceding reports and wrote its own result. The build stage also had to produce an HTML entry point. A sandboxed test harness scoped the working directory to a single run and supplied the stage instructions directly.
 
